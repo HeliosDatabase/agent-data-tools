@@ -2,7 +2,7 @@
 name = "agent-data-tools"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.86"
+rust-version = "1.92"
 license = "Apache-2.0"
 authors = ["HeliosDB Research & Engineering <support@heliosdb.com>"]
 repository = "https://github.com/HeliosDatabase/agent-data-tools"
@@ -44,8 +44,8 @@ name = "shadowcut"
 path = "src/bin/shadowcut.rs"
 
 [dependencies]
-oads-core = { path = "../open-agent-data-standards/crates/oads-core" }
-heliosdb-proxy = { path = "../worktrees/proxy-oads-seams-20261222", default-features = false, features = ["oads", "pool-modes", "query-cache"] }
+oads-core = { git = "https://github.com/HeliosDatabase/open-agent-data-standards.git", tag = "v0.1.0" }
+heliosdb-proxy = { version = "3.4.0", default-features = false, features = ["oads", "pool-modes", "query-cache"] }
 clap = { version = "4", features = ["derive"] }
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }

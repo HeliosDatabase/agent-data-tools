@@ -1,0 +1,39 @@
+name: Agent Data Tools CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-check:
+    name: Format, Clippy, Test & 7 Demos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test --locked
+      - name: Run all 7 tool demos
+        run: |
+          set -euo pipefail
+          for tool in ghostbranch semcache-proxy contractsql datalease causaltrace budgetsql-proxy shadowcut; do
+            cargo run --locked --bin "$tool" -- --demo
+          done
+
+  msrv:
+    name: MSRV (Rust 1.92)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.92.0
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --locked
