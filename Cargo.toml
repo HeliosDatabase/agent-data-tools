@@ -45,7 +45,7 @@ path = "src/bin/shadowcut.rs"
 
 [dependencies]
 oads-core = "0.2"
-heliosdb-proxy = { version = "3.5", default-features = false, features = ["oads", "pool-modes", "query-cache"] }
+heliosdb-proxy = { version = "3.6", default-features = false, features = ["oads", "pool-modes", "query-cache"] }
 clap = { version = "4", features = ["derive"] }
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }
