@@ -3,7 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Standards: OADS v0.1](https://img.shields.io/badge/Standards-OADS_v0.1-informational.svg)](https://github.com/HeliosDatabase/open-agent-data-standards)
 
-**Seven 60-second drop-in [Open Agent-Data Standards (`OADS v0.1`)](https://github.com/HeliosDatabase/open-agent-data-standards) proxy binaries** built on published `heliosdb-proxy` (`3.5`, `oads` seams) and `oads-core` (`0.2`) under Apache-2.0 (`#![forbid(unsafe_code)]`).
+**Seven 60-second drop-in [Open Agent-Data Standards (`OADS v0.1`)](https://github.com/HeliosDatabase/open-agent-data-standards) proxy binaries** built on published `heliosdb-proxy` (`3.6`, `oads` seams) and `oads-core` (`0.2`) under Apache-2.0 (`#![forbid(unsafe_code)]`).
 
 ```text
 ┌───────────────────┐     ┌───────────────────────────────────────────────┐     ┌─────────────────────────┐
